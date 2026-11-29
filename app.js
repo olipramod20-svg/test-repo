@@ -1,0 +1,36 @@
+import { FilesetResolver, HandLandmarker } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/vision_bundle.mjs";
+
+const slides=[...document.querySelectorAll(".slide")];
+const dotsRoot=document.querySelector("#slideDots");
+const progress=document.querySelector("#progressFill");
+const counter=document.querySelector("#slideCounter");
+const prev=document.querySelector("#prevBtn");
+const next=document.querySelector("#nextBtn");
+let active=0;
+slides.forEach((slide,index)=>{const dot=document.createElement("button");dot.className="slide-dot"+(index===0?" active":"");dot.setAttribute("aria-label",`Go to slide ${index+1}: ${slide.dataset.title}`);dot.addEventListener("click",()=>showSlide(index));dotsRoot.append(dot)});
+const dots=[...dotsRoot.children];
+function showSlide(index){active=Math.max(0,Math.min(slides.length-1,index));slides.forEach((slide,i)=>{slide.classList.toggle("active",i===active);slide.setAttribute("aria-hidden",String(i!==active))});dots.forEach((dot,i)=>{dot.classList.toggle("active",i===active);dot.setAttribute("aria-current",i===active?"step":"false")});counter.innerHTML=`${String(active+1).padStart(2,"0")} <i>/</i> 05`;progress.style.width=`${(active+1)/slides.length*100}%`;prev.disabled=active===0;next.disabled=active===slides.length-1;document.title=`${slides[active].dataset.title} · Beyond the Screen`;}
+prev.addEventListener("click",()=>showSlide(active-1));next.addEventListener("click",()=>showSlide(active+1));document.querySelectorAll("[data-goto]").forEach(el=>el.addEventListener("click",()=>showSlide(+el.dataset.goto)));
+document.addEventListener("keydown",event=>{if(["ArrowRight","PageDown"].includes(event.key)){event.preventDefault();showSlide(active+1)}if(["ArrowLeft","PageUp"].includes(event.key)){event.preventDefault();showSlide(active-1)}if(event.key==="Home")showSlide(0);if(event.key==="End")showSlide(slides.length-1)});
+document.querySelector("#fullScreenBtn").addEventListener("click",async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{setStatus("Full screen is unavailable in this browser.",true)}});
+let startX=0;document.querySelector("#deck").addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX},{passive:true});document.querySelector("#deck").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>90)showSlide(active+(dx<0?1:-1))},{passive:true});
+
+// The live demo asks for camera permission only after the viewer presses Start.
+const camButton=document.querySelector("#cameraBtn"),stopButton=document.querySelector("#stopCameraBtn"),video=document.querySelector("#webcam"),statusBox=document.querySelector("#cameraStatus"),gestureLabel=document.querySelector("#gestureLabel");
+const zoomSlider=document.querySelector("#zoomSlider"),zoomReadout=document.querySelector("#zoomReadout"),screenZoom=document.querySelector("#screenZoom"),demoContent=document.querySelector("#demoContent");
+let zoom=1,stream=null,landmarker=null,rafId=0,lastFrame=0,referenceSpan=null,smoothSpan=null,cameraActive=false;
+function setStatus(message,error=false){statusBox.querySelector("span").textContent=message;statusBox.classList.toggle("error",error);if(error)statusBox.classList.remove("active")}
+function setZoom(value,fromCamera=false){zoom=Math.max(.75,Math.min(1.8,value));demoContent.style.setProperty("--demo-zoom",zoom.toFixed(3));const percent=Math.round(zoom*100);zoomReadout.textContent=percent+"%";screenZoom.textContent=percent+"%";if(!fromCamera)zoomSlider.value=percent}
+zoomSlider.addEventListener("input",()=>setZoom(+zoomSlider.value/100));document.querySelector("#zoomOut").addEventListener("click",()=>setZoom(zoom-.1));document.querySelector("#zoomIn").addEventListener("click",()=>setZoom(zoom+.1));
+function stopCamera(){cameraActive=false;cancelAnimationFrame(rafId);if(stream){stream.getTracks().forEach(track=>track.stop());stream=null}video.srcObject=null;video.classList.remove("visible");stopButton.hidden=true;camButton.disabled=false;camButton.innerHTML="<span>◎</span> Start hand demo";statusBox.classList.remove("active");gestureLabel.textContent="READY";referenceSpan=null;smoothSpan=null;setStatus("Camera is off. It starts only when you press the button.");}
+stopButton.addEventListener("click",stopCamera);
+async function startCamera(){if(!navigator.mediaDevices?.getUserMedia){setStatus("This browser cannot open a camera. Use the zoom slider instead.",true);return}camButton.disabled=true;camButton.textContent="Loading hand tracking…";setStatus("Loading the hand tracking model…");try{
+  const vision=await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm");
+  const model="https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+  try{landmarker=await HandLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:model,delegate:"GPU"},runningMode:"VIDEO",numHands:2,minHandDetectionConfidence:.55,minTrackingConfidence:.5})}
+  catch{landmarker=await HandLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:model,delegate:"CPU"},runningMode:"VIDEO",numHands:2,minHandDetectionConfidence:.55,minTrackingConfidence:.5})}
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:"user",width:{ideal:640},height:{ideal:480}}});video.srcObject=stream;await video.play();cameraActive=true;camButton.disabled=false;camButton.innerHTML="<span>●</span> Camera is on";stopButton.hidden=false;video.classList.add("visible");statusBox.classList.add("active");setStatus("Show both hands, then move them apart to zoom in.");gestureLabel.textContent="LOOKING FOR HANDS";rafId=requestAnimationFrame(trackFrame);
+}catch(error){console.error(error);if(stream){stream.getTracks().forEach(track=>track.stop());stream=null}camButton.disabled=false;camButton.innerHTML="<span>◎</span> Try camera again";setStatus(error?.name==="NotAllowedError"?"Camera permission was not granted. You can still use the zoom controls.":"Could not start the camera. Check browser permission and try the zoom controls.",true);gestureLabel.textContent="CAMERA OFF"}}
+camButton.addEventListener("click",startCamera);
+function trackFrame(now){if(!cameraActive)return;if(video.readyState>=2&&now-lastFrame>65){lastFrame=now;try{const result=landmarker.detectForVideo(video,performance.now()),hands=result.landmarks||[];if(hands.length>=2){const a=hands[0][8],b=hands[1][8],aspect=video.videoWidth/video.videoHeight;const span=Math.hypot((a.x-b.x)*aspect,a.y-b.y);if(referenceSpan===null){referenceSpan=span; smoothSpan=span}smoothSpan=smoothSpan*.76+span*.24;setZoom(.75+(smoothSpan/referenceSpan-.75)*.8,true);setStatus("Two hands tracked · spread apart to zoom in.");gestureLabel.textContent="TWO HANDS · ZOOM";}else{gestureLabel.textContent=hands.length?"ONE HAND FOUND":"LOOKING FOR HANDS";setStatus(hands.length?"Bring your other hand into view to control zoom.":"Show both hands to control zoom.");referenceSpan=null;smoothSpan=null}}catch(error){console.warn(error);gestureLabel.textContent="TRACKING PAUSED"}}rafId=requestAnimationFrame(trackFrame)}
+showSlide(0);setZoom(1);
