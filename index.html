@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>Beyond the Screen — Gesture User Interfaces</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="#" aria-label="Beyond the Screen"><span class="brand-gem">✳</span><span>FIELDNOTES<span class="brand-dot">/</span>UI</span></a>
+  <div class="deck-label"><span class="live-dot"></span> AN INTERACTIVE PRESENTATION</div>
+  <div class="top-actions"><span class="key-hint">← → TO NAVIGATE</span><button class="icon-button" id="fullScreenBtn" aria-label="Enter full screen" title="Present full screen">⛶</button></div>
+</header>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<main class="deck" id="deck" aria-live="polite">
+  <section class="slide active" data-title="Introduction" aria-label="Slide 1: Introduction">
+    <div class="slide-inner intro-layout">
+      <div class="intro-copy">
+        <div class="chapter"><span>01</span><i></i> THE NEXT INTERFACE</div>
+        <h1>Beyond<br>the <em>screen.</em></h1>
+        <p class="lead">What if the most natural way to use a computer was simply to move?</p>
+        <p class="body-copy">Meet gesture-based user interfaces: a new way to connect people and technology through the movements we already know.</p>
+        <button class="start-journey" data-goto="1">Explore the idea <span>↗</span></button>
+      </div>
+      <div class="intro-art" aria-label="A hand interacting with a digital interface">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1200&q=85" alt="Glowing digital interface with a person interacting">
+        <div class="photo-shade"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="floating-tag tag-top"><span>01</span> HUMAN FIRST</div>
+        <div class="floating-tag tag-bottom"><span class="spark">✳</span> Move naturally</div>
+        <div class="art-caption">A new kind of<br><b>conversation.</b></div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>USER INTERFACES, REIMAGINED</span><span>01 — 05</span></div>
+  </section>
+  <section class="slide" data-title="Types of UI" aria-label="Slide 2: Types of user interfaces">
+    <div class="slide-inner">
+      <div class="chapter"><span>02</span><i></i> MORE THAN A SCREEN</div>
+      <div class="heading-row"><div><h2>One goal.<br><em>Many interfaces.</em></h2></div><p class="body-copy">A user interface is the bridge between a person and a device. The best one feels right for the moment.</p></div>
+      <div class="type-grid">
+        <article class="type-card touch-card"><img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=900&q=80" alt="Person using a touchscreen phone" loading="lazy"><div class="card-shade"></div><span class="card-icon">⌑</span><div class="type-caption"><small>01 / DIRECT</small><h3>Touch</h3><p>Tap, swipe, drag</p></div></article>
+        <article class="type-card voice-card"><img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80" alt="Microphone representing voice interaction" loading="lazy"><div class="card-shade"></div><span class="card-icon">◖</span><div class="type-caption"><small>02 / SPOKEN</small><h3>Voice</h3><p>Ask, listen, respond</p></div></article>
+        <article class="type-card gesture-card"><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=80" alt="Immersive gesture-based digital interface" loading="lazy"><div class="card-shade"></div><span class="card-icon">✳</span><div class="type-caption"><small>03 / MOVEMENT</small><h3>Gesture</h3><p>Move, point, shape</p></div></article>
+        <article class="type-card mixed-card"><img src="https://images.unsplash.com/photo-1592478411213-6153e4f696f6?auto=format&fit=crop&w=900&q=80" alt="Virtual reality headset representing immersive interfaces" loading="lazy"><div class="card-shade"></div><span class="card-icon">◎</span><div class="type-caption"><small>04 / IMMERSIVE</small><h3>Mixed reality</h3><p>Blend digital + real</p></div></article>
+      </div>
+      <div class="takeaway"><span>THE BIG IDEA</span><b>Good design meets people where they are.</b><span class="takeaway-arrow">↗</span></div>
+    </div>
+    <div class="slide-foot"><span>TOUCH · VOICE · GESTURE · MIXED REALITY</span><span>02 — 05</span></div>
+  </section>
+  <section class="slide" data-title="How it works" aria-label="Slide 3: How gesture interfaces work">
+    <div class="slide-inner">
+      <div class="chapter"><span>03</span><i></i> FROM MOVEMENT TO MEANING</div>
+      <div class="heading-row"><div><h2>How does a<br><em>gesture become an action?</em></h2></div><p class="body-copy">A camera sees movement. Software finds the pattern. The interface responds.</p></div>
+      <div class="flow-layout">
+        <div class="flow-list">
+          <article class="flow-step"><span class="step-number">01</span><div class="step-symbol camera-symbol">⌾</div><div><h3>See</h3><p>A camera captures a hand or body movement.</p></div><span class="flow-next">↓</span></article>
+          <article class="flow-step"><span class="step-number">02</span><div class="step-symbol map-symbol">✣</div><div><h3>Understand</h3><p>Vision software tracks key points and recognizes a gesture.</p></div><span class="flow-next">↓</span></article>
+          <article class="flow-step"><span class="step-number">03</span><div class="step-symbol action-symbol">↗</div><div><h3>Respond</h3><p>The app turns that gesture into a useful action.</p></div><span class="flow-next">✓</span></article>
+          <div class="privacy-note"><span>◉</span><p><b>Privacy by design</b><br>In this demo, hand tracking runs in your browser. Camera video is not uploaded.</p></div>
+        </div>
+        <div class="video-panel">
+          <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/2AaqUD-Ctko?rel=0" title="Touchless interfaces with augmented reality hand tracking demonstration" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="video-corner">REAL-WORLD DEMO <span>↗</span></div></div>
+          <div class="video-caption"><span class="video-play">▶</span><div><b>See it in action</b><small>Hand tracking turns movement into control</small></div><span class="video-duration">VIDEO</span></div>
+          <div class="signal-line"><span></span><i></i><span></span><i></i><span></span><i></i><span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>CAMERA → RECOGNITION → RESPONSE</span><span>03 — 05</span></div>
+  </section>
+  <section class="slide" data-title="Applications" aria-label="Slide 4: Applications">
+    <div class="slide-inner">
+      <div class="chapter"><span>04</span><i></i> WHERE IT HELPS</div>
+      <div class="heading-row"><div><h2>Useful when<br><em>hands are busy.</em></h2></div><p class="body-copy">Gesture interfaces can make interaction easier, safer, or more immersive in the right setting.</p></div>
+      <div class="application-grid">
+        <article class="application-card app-large"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1200&q=85" alt="Engineer working with advanced equipment" loading="lazy"><div class="application-shade"></div><div class="app-index">01 / WORK</div><div class="app-copy"><span>✳</span><h3>Hands-free work</h3><p>Explore instructions while repairing, building, or creating.</p></div></article>
+        <article class="application-card app-clinic"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80" alt="Healthcare professional at work" loading="lazy"><div class="application-shade"></div><div class="app-index">02 / CARE</div><div class="app-copy"><span>＋</span><h3>Healthcare</h3><p>Interact with information without touching shared screens.</p></div></article>
+        <article class="application-card app-play"><img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=900&q=80" alt="Person using virtual reality for entertainment" loading="lazy"><div class="application-shade"></div><div class="app-index">03 / PLAY</div><div class="app-copy"><span>◎</span><h3>Games &amp; XR</h3><p>Reach into digital worlds and shape the experience.</p></div></article>
+      </div>
+      <div class="bottom-line"><span>THE DESIGN CHALLENGE</span><b>Make the gesture easy to learn, comfortable to use, and optional.</b></div>
+    </div>
+    <div class="slide-foot"><span>WORK · HEALTHCARE · PLAY</span><span>04 — 05</span></div>
+  </section>
+  <section class="slide" data-title="Live demo" aria-label="Slide 5: Live hand gesture demo">
+    <div class="slide-inner demo-layout">
+      <div class="demo-copy">
+        <div class="chapter"><span>05</span><i></i> YOUR TURN</div>
+        <h2>Try the<br><em>invisible button.</em></h2>
+        <p class="body-copy">Stretch your hands apart to zoom in. Bring them closer to zoom out. No camera? Try the controls.</p>
+        <div class="demo-actions"><button class="camera-button" id="cameraBtn"><span>◎</span> Start hand demo</button><button class="stop-button" id="stopCameraBtn" hidden>Stop camera</button></div>
+        <div class="camera-status" id="cameraStatus" role="status"><i></i><span>Camera is off. It starts only when you press the button.</span></div>
+        <div class="manual-zoom"><div class="zoom-label"><span>MANUAL ZOOM</span><b id="zoomReadout">100%</b></div><div class="zoom-controls"><button id="zoomOut" aria-label="Zoom out">−</button><input type="range" id="zoomSlider" min="75" max="180" value="100" aria-label="Zoom demo interface"><button id="zoomIn" aria-label="Zoom in">+</button></div><p>Works with mouse, touch, or keyboard too.</p></div>
+        <div class="privacy-chip"><span>⌁</span> Video stays on this device</div>
+      </div>
+      <div class="demo-visual">
+        <div class="demo-topline"><span><i></i> LIVE INTERACTION</span><span id="gestureLabel">READY</span></div>
+        <div class="demo-stage">
+          <div class="demo-screen">
+            <div class="demo-content" id="demoContent">
+              <div class="mock-top"><span class="mock-logo">S</span><span>STUDIO NORTH</span><span class="mock-menu">☰</span></div>
+              <div class="mock-hero"><div class="mock-kicker">DESIGN, IN MOTION</div><h3>Make room<br>for wonder.</h3><p>Ideas grow when we see them from a new angle.</p><button tabindex="-1">EXPLORE COLLECTION <span>↗</span></button></div>
+              <div class="mock-tiles"><div class="mock-tile tile-one"><span>01 / FORM</span><b>Soft shapes<br>strong ideas</b></div><div class="mock-tile tile-two"><span>02 / COLOR</span><b>A brighter<br>point of view</b></div></div>
+            </div>
+            <div class="zoom-pill"><span>✳</span> <b id="screenZoom">100%</b></div>
+          </div>
+          <div class="demo-orbit orbit-a"></div><div class="demo-orbit orbit-b"></div>
+          <div class="gesture-hint"><span>↔</span><div><b>Move hands apart</b><small>to zoom the page</small></div></div>
+          <video id="webcam" class="webcam-preview" autoplay playsinline muted aria-label="Live camera preview"></video>
+        </div>
+        <div class="demo-foot"><span>GESTURE RECOGNITION</span><span>HAND LANDMARKS <i></i></span></div>
+      </div>
+    </div>
+    <div class="slide-foot"><span>THANKS FOR EXPLORING</span><span>05 — 05</span></div>
+  </section>
+</main>
+<nav class="deck-nav" aria-label="Slide navigation">
+  <button class="nav-button prev" id="prevBtn" aria-label="Previous slide">← <span>BACK</span></button>
+  <div class="slide-dots" id="slideDots"></div>
+  <div class="nav-right"><span class="counter" id="slideCounter">01 <i>/</i> 05</span><button class="nav-button next" id="nextBtn">NEXT <span>→</span></button></div>
+</nav>
+<script type="module" src="app.js"></script>
+</body>
+</html>
