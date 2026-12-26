@@ -4,18 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#0b0f17" />
-    <title>Mini Battle Zone</title>
+    <title>Battle Zone 3D</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div id="hud">
       <span>HP: <strong id="hp">100</strong></span>
+      <span>AMMO: <strong id="ammo">24/24</strong></span>
       <span>ALIVE: <strong id="alive">9</strong></span>
       <span>KILLS: <strong id="kills">0</strong></span>
       <span>ZONE: <strong id="zone">100%</strong></span>
     </div>
 
-    <canvas id="game"></canvas>
+    <div id="crosshair">+</div>
+    <div id="damage-flash"></div>
+
+    <div id="start-screen">
+      <div class="modal">
+        <h1>BATTLE ZONE 3D</h1>
+        <p>PC: WASD to move • Mouse to aim • Click to shoot • R reload<br />Phone: Drag to look • Pad to move • FIRE button</p>
+        <button id="start-btn">PLAY 3D</button>
+      </div>
+    </div>
+
+    <div id="end-screen" class="hidden">
+      <div class="modal">
+        <h1 id="result-title">BOOYAH!</h1>
+        <p id="result-text">You survived the zone.</p>
+        <button id="restart-btn">Play Again</button>
+      </div>
+    </div>
 
     <div id="mobile-controls">
       <div id="pad">
@@ -26,17 +44,13 @@
           <button data-dir="right">▶</button>
         </div>
       </div>
-      <button id="fire-btn">FIRE</button>
-    </div>
-
-    <div id="overlay" class="hidden">
-      <div class="modal">
-        <h1 id="result-title">BOOYAH!</h1>
-        <p id="result-text">You survived the zone.</p>
-        <button id="restart-btn">Play Again</button>
+      <div id="right-btns">
+        <button id="reload-btn">R</button>
+        <button id="fire-btn">FIRE</button>
       </div>
     </div>
 
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
